@@ -11,9 +11,10 @@ test:
   image: python:3.13
   script:
     - cd api
-    - pip install -r requirements-dev.txt
-    - pytest
-    - ruff check .
+    - pip install uv==0.13.1
+    - uv sync --locked
+    - uv run pytest
+    - uv run ruff check .
 
 secret-scan:
   stage: test

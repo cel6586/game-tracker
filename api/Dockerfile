@@ -6,11 +6,12 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-# requirements go in before the code so this layer is cached until they change
-COPY requirements.txt .
+# pyproject go in before the code
+COPY pyproject.toml uv.lock ./
+COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /uvx /bin/
 
-# pip gets removed after, nothing should be installing packages at runtime
-RUN pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip
+RUN uv sync --locked --no-dev && rm /bin/uv /bin/uvx && pip uninstall -y pip
+ENV PATH="/app/.venv/bin:$PATH"
 
 COPY app/ ./app/
 COPY alembic.ini ./alembic.ini

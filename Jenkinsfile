@@ -64,9 +64,10 @@ spec:
           steps {
             container('python') {
               dir('api') {
-                sh 'pip install -r requirements-dev.txt'
-                sh 'pytest'
-                sh 'ruff check .'
+                sh 'pip install uv==0.13.1'
+                sh 'uv sync --locked'
+                sh 'uv run pytest'
+                sh 'uv run ruff check .'
               }
             }
           }
