@@ -36,7 +36,7 @@ I also use this app as the example app for the Kubernetes setup in my homelab. T
 
 ## Local Docker - how to run
 
-You need Docker and Python 3.13.
+You need Docker, Python 3.13 and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 1. Clone the repo and go into it
 
@@ -69,20 +69,18 @@ docker compose up -d db
 
 ```
 cd api
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+uv sync
 copy .env.example .env
 ```
 
 Open `api/.env` and put your password in `DATABASE_URL`, then:
 
 ```
-alembic upgrade head
+uv run alembic upgrade head
 cd ..
 ```
 
-On Mac/Linux use `source .venv/bin/activate` and `cp` instead.
+On Mac/Linux use `cp` instead of `copy`.
 
 5. Start everything
 
@@ -104,8 +102,8 @@ Add `-v` to also delete the database.
 
 ```
 cd api
-pip install -r requirements-dev.txt
-pytest
+uv sync
+uv run pytest
 ```
 
 

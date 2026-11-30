@@ -1,0 +1,23 @@
+[project]
+name = "game-tracker"
+version = "1.0"
+description = "Video game wishlist / collection"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]==0.162.5",
+    "sqlalchemy==2.1.8",
+    "psycopg[binary]==3.3.9",
+    "alembic==1.20.1",
+    "pwdlib[argon2]==0.3.1",
+    "PyJWT==2.15.1",
+    "pydantic-settings==2.16.2",
+    "python-multipart==0.0.33",
+    "email-validator==2.3.0",
+    "requests==2.34.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.4",
+]
