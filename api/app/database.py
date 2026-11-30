@@ -24,7 +24,11 @@ class Model(DeclarativeBase):
     metadata = MetaData(naming_convention=convention)
 
 def get_db():
-    """ Retrieves database session """
+    """Provides one database session per request.
+
+    Yields:
+        A database session, closed when the request ends.
+    """
     # one session per request, always closed after even if the request errors
     db = session_factory()
     try:
