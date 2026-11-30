@@ -16,7 +16,18 @@ logger = logging.getLogger(__name__)
 
 @router.post("/register", response_model=UserOutput, status_code=201)
 def register(data: UserCreate, db: Session = Depends(get_db)):
-    """ Registers a new user """
+    """Registers a new user.
+
+    Args:
+        data: Email, password, name and signup code.
+        db: Database session.
+
+    Returns:
+        The new user.
+
+    Raises:
+        HTTPException: 403 for a bad signup code, 409 if the user exists.
+    """
     # check the invite code first, before hashing or touching the db
     if not check_signup_code(data.signup_code):
         logger.warning("Bad signup code used for %s", data.email)
@@ -37,7 +48,18 @@ def register(data: UserCreate, db: Session = Depends(get_db)):
 @router.post("/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends(),
           db: Session = Depends(get_db)):
-    """ Logs a user in """
+    """Logs a user in.
+
+    Args:
+        form_data: Login form. The username field holds the email.
+        db: Database session.
+
+    Returns:
+        The access token and token type.
+
+    Raises:
+        HTTPException: 401 for a wrong email or password.
+    """
     user = db.scalars(select(User).where(User.email == form_data.username)).first()
     # same error for unknown email and wrong password so nobody can tell
     # which emails have accounts. the warning is what we look for in loki

@@ -31,7 +31,11 @@ class IGDBError(Exception):
 
 
 def retrieve_token():
-    """ Authenticates with IGDB.  Retrieves token to use in query """
+    """Gets a new IGDB token and stores it in memory.
+
+    Raises:
+        IGDBError: If the token request fails.
+    """
     body = {
         "client_id": settings.igdb_client_id,
         "client_secret": settings.igdb_client_secret,
@@ -49,7 +53,15 @@ def retrieve_token():
 
 
 def parse_game(game):
-    """ Parses IGDB game data for our use """
+    """Converts IGDB game data into our format.
+
+    Args:
+        game: One game as returned by IGDB.
+
+    Returns:
+        A dict with the IGDB ID, title, release date, cover URL, platforms
+        and developer.
+    """
     parsed_game = {}
     # release date comes back as a unix timestamp, and some games have none
     timestamp = game.get("first_release_date")
@@ -87,11 +99,27 @@ def parse_game(game):
 
 
 def sort_games(games, text):
-    """ Drops junk entries and puts the best matches first """
+    """Drops games without a cover and puts the best matches first.
+
+    Args:
+        games: Games as returned by IGDB.
+        text: The user's search text.
+
+    Returns:
+        The sorted list of games.
+    """
     text = text.strip().lower()
     games = [game for game in games if game.get("cover")]
 
     def sort_key(game):
+        """Ranks how well a game's title matches the search text.
+
+        Args:
+            game: One game as returned by IGDB.
+
+        Returns:
+            0 for exact, 1 for starts with, 2 for contains, 3 otherwise.
+        """
         title = game["name"].lower()
         if title == text:
             match = 0
@@ -107,7 +135,17 @@ def sort_games(games, text):
 
 
 def game_query(search):
-    """ Queries IGDB for game data """
+    """Searches IGDB for games.
+
+    Args:
+        search: The user's search text.
+
+    Returns:
+        A list of parsed games, best matches first.
+
+    Raises:
+        IGDBError: If IGDB can't be reached or returns an error.
+    """
     text = search
     # escape slashes and quotes so the search text cant break out of the query
     search = search.replace("\\", "\\\\").replace('"', '\\"')
