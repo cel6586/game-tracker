@@ -16,4 +16,9 @@ app.include_router(user_router, prefix="/api/v1")
 
 @app.get("/health")
 def health():
+    """Reports that the API is running.
+
+    Returns:
+        {"status": "ok"}
+    """
     return {"status": "ok"}

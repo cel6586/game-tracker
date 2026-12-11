@@ -29,6 +29,17 @@ class GameCreate(BaseModel):
     @field_validator("link", "cover_url")
     @classmethod
     def check_link(cls, value):
+        """Checks that a link uses http or https.
+
+        Args:
+            value: The link to check, or None.
+
+        Returns:
+            The link unchanged.
+
+        Raises:
+            ValueError: If it doesn't start with http:// or https://.
+        """
         if value is not None and not value.lower().startswith(("http://", "https://")):
             raise ValueError("Link must start with http:// or https://")
         return value
@@ -72,6 +83,17 @@ class GameUpdate(BaseModel):
     @field_validator("title", "platform", "status", "favorite")
     @classmethod
     def not_null(cls, value):
+        """Rejects an explicit null for a required game field.
+
+        Args:
+            value: The value sent by the client.
+
+        Returns:
+            The value unchanged.
+
+        Raises:
+            ValueError: If the value is None.
+        """
         if value is None:
             raise ValueError("Cannot be null")
         return value
@@ -79,6 +101,17 @@ class GameUpdate(BaseModel):
     @field_validator("link", "cover_url")
     @classmethod
     def check_link(cls, value):
+        """Checks that a link uses http or https.
+
+        Args:
+            value: The link to check, or None.
+
+        Returns:
+            The link unchanged.
+
+        Raises:
+            ValueError: If it doesn't start with http:// or https://.
+        """
         if value is not None and not value.lower().startswith(("http://", "https://")):
             raise ValueError("Link must start with http:// or https://")
         return value
@@ -107,6 +140,17 @@ class UserUpdate(BaseModel):
     @field_validator("email")
     @classmethod
     def not_null(cls, value):
+        """Rejects an explicit null for the email.
+
+        Args:
+            value: The value sent by the client.
+
+        Returns:
+            The value unchanged.
+
+        Raises:
+            ValueError: If the value is None.
+        """
         if value is None:
             raise ValueError("Email cannot be null")
         return value
